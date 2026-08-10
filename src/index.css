@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/*
+  Design tokens — lifted from DESIGN_SPEC.md (verified against lyhour.dev's
+  rendered output). Adjust freely; these are your starting values.
+*/
+@theme {
+  --color-background: #f5f5f5;
+  --color-foreground: #1a1a1a;
+
+  --color-card: #ffffff;
+  --color-card-foreground: #1a1a1a;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #1a1a1a;
+
+  --color-primary: #2a2a2a;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #e5e5e5;
+  --color-secondary-foreground: #1a1a1a;
+
+  --color-muted: #f5f5f5;
+  --color-muted-foreground: #6b6b6b;
+
+  --color-accent: #2a2a2a;
+  --color-accent-foreground: #ffffff;
+
+  --color-destructive: #ef4444;
+  --color-border: #e5e5e5;
+  --color-ring: #2a2a2a;
+
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-pixel: "Silkscreen", ui-sans-serif, sans-serif;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+/* Utility used by the scroll-reveal hook; GSAP animates from this baseline */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* Small uppercase tracked label — "GET TO KNOW ME", "HOW I WORK", etc. */
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+/* Giant section-divider heading — "About.", "Process.", "Work." */
+.divider-heading {
+  font-size: clamp(3rem, 10vw, 7rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+}
+
+/*
+  Glass pill — hero quote tag, nav pill background. Deliberately a dark
+  translucent pill (not a light one) so it stays legible with white text
+  whether it's floating over the hero photo or over a light section further
+  down the page — see DESIGN_SPEC.md §2.3.
+*/
+.glass-pill {
+  background-color: rgb(20 20 20 / 0.6);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 999px;
+}
+
+/* Film-grain overlay — inline SVG fractal noise, no image asset needed */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* Custom cursor dot (see CustomCursor.jsx) */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  mix-blend-mode: difference;
+  pointer-events: none;
+  z-index: 300;
+  will-change: transform;
+}
+
+@media (hover: none) {
+  .cursor-dot {
+    display: none;
+  }
+}
